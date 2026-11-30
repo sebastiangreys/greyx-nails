@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>GREYX NAILS | Agenda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">✦</div>
+      <p class="eyebrow">NAIL STUDIO MANAGEMENT</p>
+      <h1>GREYX <span>NAILS</span></h1>
+      <p class="muted">Inicia sesión para administrar tu agenda.</p>
+      <label>Correo electrónico<input id="email" type="email" autocomplete="username" required placeholder="tu@correo.com"></label>
+      <label>Contraseña<input id="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></label>
+      <button class="btn primary full" type="submit">Iniciar sesión</button>
+      <p id="loginError" class="error" role="alert"></p>
+      <small class="muted">Acceso privado · GREYX NAILS</small>
+    </form>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="GREYX NAILS inicio">
+        <span class="brand-icon">✦</span><span>GREYX <b>NAILS</b><small>APPOINTMENT STUDIO</small></span>
+      </a>
+      <nav>
+        <button class="nav-link active" data-view="dashboard">⌂ <span>Inicio</span></button>
+        <button class="nav-link" data-view="agenda">▦ <span>Agenda</span></button>
+        <button class="nav-link" data-view="clients">♙ <span>Clientas</span></button>
+        <button class="nav-link" data-view="services">✧ <span>Servicios</span></button>
+        <button class="nav-link" data-view="settings">⚙ <span>Configuración</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="connection"><i></i> Conectado a la nube</span>
+        <button id="logoutBtn" class="nav-link logout">↪ <span>Cerrar sesión</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">GESTIÓN DE CITAS</p><h2 id="pageTitle">Panel principal</h2></div>
+        <div class="top-actions"><span id="todayLabel" class="muted"></span><button id="topAddBtn" class="btn primary">＋ Nueva cita</button></div>
+      </header>
+
+      <section id="dashboardView" class="view">
+        <div class="welcome"><div><p class="eyebrow gold">BIENVENIDA A TU ESPACIO</p><h1>Tu agenda, bajo control.</h1><p class="muted">Organiza tus clientas y administra cada reserva desde un solo lugar.</p></div><div class="welcome-star">✦</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Citas del mes</span><strong id="statMonth">0</strong><small>Reservas registradas</small></article>
+          <article class="stat-card"><span>Citas de hoy</span><strong id="statToday">0</strong><small>Para la fecha actual</small></article>
+          <article class="stat-card"><span>Por confirmar</span><strong id="statPending">0</strong><small>Requieren seguimiento</small></article>
+          <article class="stat-card"><span>Ingresos registrados</span><strong id="statIncome">RD$0</strong><small>Pagos recibidos este mes</small></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><p class="eyebrow">SEGUIMIENTO</p><h3>Próximas citas</h3></div><button class="text-btn" data-goto="agenda">Ver agenda →</button></div>
+          <div id="upcomingList" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="agendaView" class="view hidden">
+        <div class="toolbar">
+          <div class="month-control"><button id="prevMonth" class="icon-btn" aria-label="Mes anterior">‹</button><h3 id="monthLabel">Diciembre 2026</h3><button id="nextMonth" class="icon-btn" aria-label="Mes siguiente">›</button></div>
+          <div class="toolbar-actions"><input id="agendaSearch" class="search" placeholder="Buscar clienta..."><button id="agendaAddBtn" class="btn primary">＋ Nueva cita</button></div>
+        </div>
+        <div class="calendar-panel">
+          <div class="calendar-grid weekdays"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </div>
+        <div class="panel selected-day-panel">
+          <div class="panel-head"><div><p class="eyebrow">DETALLE DEL DÍA</p><h3 id="selectedDateLabel">Selecciona un día</h3></div><button id="selectedAddBtn" class="btn outline">＋ Agregar cita</button></div>
+          <div id="dayAppointments" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="clientsView" class="view hidden">
+        <div class="section-intro"><div><p class="eyebrow">DIRECTORIO</p><h3>Clientas</h3><p class="muted">Se agregan automáticamente al registrar una cita.</p></div><input id="clientSearch" class="search" placeholder="Buscar por nombre o teléfono..."></div>
+        <div class="panel"><div id="clientsList" class="table-wrap"></div></div>
+      </section>
+
+      <section id="servicesView" class="view hidden">
+        <div class="section-intro"><div><p class="eyebrow">CATÁLOGO</p><h3>Servicios y precios</h3><p class="muted">Administra los servicios que ofreces.</p></div><button id="addServiceBtn" class="btn primary">＋ Agregar servicio</button></div>
+        <div id="servicesList" class="service-grid"></div>
+      </section>
+
+      <section id="settingsView" class="view hidden">
+        <div class="section-intro"><div><p class="eyebrow">PREFERENCIAS</p><h3>Configuración</h3><p class="muted">Define la disponibilidad habitual del estudio.</p></div></div>
+        <form id="settingsForm" class="panel settings-form">
+          <div class="form-grid">
+            <label>Hora de apertura<input id="openTime" type="time" value="09:00" required></label>
+            <label>Hora de cierre<input id="closeTime" type="time" value="18:00" required></label>
+            <label>Intervalo de agenda<select id="slotInterval"><option value="15">15 minutos</option><option value="30">30 minutos</option></select></label>
+            <label>Moneda<select id="currency"><option value="DOP">Peso dominicano (RD$)</option><option value="USD">Dólar estadounidense (US$)</option></select></label>
+          </div>
+          <div><p class="label-title">Días laborables</p><div class="days-checks">
+            <label><input type="checkbox" name="workday" value="0"> Domingo</label><label><input type="checkbox" name="workday" value="1" checked> Lunes</label><label><input type="checkbox" name="workday" value="2" checked> Martes</label><label><input type="checkbox" name="workday" value="3" checked> Miércoles</label><label><input type="checkbox" name="workday" value="4" checked> Jueves</label><label><input type="checkbox" name="workday" value="5" checked> Viernes</label><label><input type="checkbox" name="workday" value="6" checked> Sábado</label>
+          </div></div>
+          <button class="btn primary" type="submit">Guardar configuración</button><p id="settingsMessage" class="success"></p>
+        </form>
+        <div class="notice"><b>Privacidad:</b> no compartas tu contraseña. La aplicación no incluye registro público; las cuentas se crean desde Firebase Authentication.</div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="appointmentDialog" class="modal">
+    <form id="appointmentForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">RESERVA</p><h3 id="appointmentModalTitle">Nueva cita</h3></div><button type="button" class="icon-btn" data-close="appointmentDialog">×</button></div>
+      <input id="appointmentId" type="hidden">
+      <div class="form-grid">
+        <label>Nombre de la clienta *<input id="clientName" maxlength="80" required placeholder="Nombre y apellido"></label>
+        <label>Teléfono<input id="clientPhone" maxlength="25" placeholder="809-000-0000"></label>
+        <label>Fecha *<input id="appointmentDate" type="date" required></label>
+        <label>Hora de inicio *<input id="appointmentTime" type="time" step="900" required></label>
+        <label>Servicio *<select id="appointmentService" required></select></label>
+        <label>Duración (minutos) *<input id="appointmentDuration" type="number" min="15" max="600" step="15" value="60" required></label>
+        <label>Precio (RD$) *<input id="appointmentPrice" type="number" min="0" step="50" value="0" required></label>
+        <label>Anticipo recibido<input id="appointmentDeposit" type="number" min="0" step="50" value="0"></label>
+        <label>Estado<select id="appointmentStatus"><option value="Pendiente">Pendiente</option><option value="Confirmada">Confirmada</option><option value="Completada">Completada</option><option value="Cancelada">Cancelada</option></select></label>
+      </div>
+      <label>Notas<textarea id="appointmentNotes" rows="3" maxlength="500" placeholder="Diseño, preferencias o detalles adicionales..."></textarea></label>
+      <p id="appointmentError" class="error"></p>
+      <div class="modal-actions"><button type="button" class="btn outline" data-close="appointmentDialog">Cancelar</button><button class="btn primary" type="submit">Guardar cita</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="serviceDialog" class="modal small-modal">
+    <form id="serviceForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">CATÁLOGO</p><h3 id="serviceModalTitle">Agregar servicio</h3></div><button type="button" class="icon-btn" data-close="serviceDialog">×</button></div>
+      <input id="serviceId" type="hidden">
+      <label>Nombre del servicio<input id="serviceName" required maxlength="60" placeholder="Ej. Uñas acrílicas"></label>
+      <div class="form-grid"><label>Precio (RD$)<input id="servicePrice" type="number" min="0" step="50" required></label><label>Duración (minutos)<input id="serviceDuration" type="number" min="15" step="15" value="90" required></label></div>
+      <p id="serviceError" class="error"></p>
+      <div class="modal-actions"><button type="button" class="btn outline" data-close="serviceDialog">Cancelar</button><button class="btn primary" type="submit">Guardar servicio</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
